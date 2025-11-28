@@ -1,0 +1,176 @@
+[gd_scene load_steps=10 format=3 uid="uid://tw0ilhn3jo8w"]
+
+[ext_resource type="Script" uid="uid://ddqavs0sdyieq" path="res://script/survivors_game.gd" id="1_85uov"]
+[ext_resource type="PackedScene" uid="uid://c1sx7bic4uhdj" path="res://scenes/player.tscn" id="1_v8a3a"]
+[ext_resource type="PackedScene" uid="uid://cgr28juh8lkxa" path="res://scenes/pinetree.tscn" id="2_7mw7g"]
+
+[sub_resource type="Curve2D" id="Curve2D_85uov"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -24, -192.15576, 0, 0, 0, 0, 2030, -201.2167, 0, 0, 0, 0, 2030, 1169)
+}
+point_count = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85uov"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6sgc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bwrk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhra2"]
+bg_color = Color(0, 0, 0, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5beo8"]
+bg_color = Color(1, 1, 1, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[node name="Game" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_85uov")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -30
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_right = 1940.0
+offset_bottom = 1106.0
+
+[node name="Player" parent="." instance=ExtResource("1_v8a3a")]
+position = Vector2(959, 543)
+
+[node name="Path2D" type="Path2D" parent="Player"]
+position = Vector2(-959, -477.1226)
+scale = Vector2(1, 0.9436464)
+curve = SubResource("Curve2D_85uov")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D"]
+unique_name_in_owner = true
+position = Vector2(-24, -192.15576)
+rotation = -0.004411337
+
+[node name="StaticBody2D" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(364, 813)
+
+[node name="StaticBody2D2" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(1494, 270)
+
+[node name="StaticBody2D3" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(1626, 951)
+
+[node name="StaticBody2D4" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(963, 863)
+
+[node name="StaticBody2D5" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(411, 913)
+
+[node name="StaticBody2D6" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(276, 907)
+
+[node name="StaticBody2D7" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(1582, 323)
+
+[node name="StaticBody2D8" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(1481, 992)
+
+[node name="StaticBody2D9" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(932, 217)
+
+[node name="StaticBody2D10" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(232, 427)
+
+[node name="StaticBody2D11" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(399, 329)
+
+[node name="StaticBody2D12" parent="." instance=ExtResource("2_7mw7g")]
+position = Vector2(1098, 963)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOver"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5254902)
+
+[node name="TextGameOver" type="Label" parent="GameOver/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -11.5
+offset_right = 43.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 150
+text = "Game Over"
+
+[node name="ButtonOver" type="Button" parent="GameOver/ColorRect"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = 102.0
+offset_right = 199.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_85uov")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t6sgc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_4bwrk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uhra2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5beo8")
+text = "New Game"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="TimeGame" type="Label" parent="CanvasLayer2"]
+unique_name_in_owner = true
+offset_right = 291.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+text = "Time: "
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="GameOver/ColorRect/ButtonOver" to="." method="_on_button_over_pressed"]
+[connection signal="pressed" from="GameOver/ColorRect/ButtonOver" to="." method="_on_button_pressed"]
